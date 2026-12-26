@@ -1,0 +1,180 @@
+# Apify B2B Intelligence Starter
+
+Zero-proxy B2B intelligence and AI-agent data pipelines built on five live [Apify Store](https://apify.com/spinodehong) Actors: ATS hiring signals, App Store ASO, website tech-stack detection, public tenders, and Shopify catalog monitoring.
+
+All five Actors read **public** data sources (public ATS job boards, Apple's public App Store APIs, public website files, official government procurement APIs, and public Shopify `/products.json` feeds). They need **no proxies and no third-party API keys**. You only need an Apify API token to run them, and you pay per result row (pay-per-event).
+
+> Deep dive on DEV.to: [5 zero-proxy public data pipelines for AI agents & B2B intelligence (ATS, ASO, tech stack, tenders)](https://dev.to/spinodehong/5-zero-proxy-public-data-pipelines-for-ai-agents-b2b-intelligence-ats-aso-tech-stack-tenders-3hg2)
+
+## The Actors
+
+| Actor | What it returns | Main input fields | Billing event | Price |
+| --- | --- | --- | --- | --- |
+| [Company Hiring Signals (ATS)](https://apify.com/spinodehong/company-hiring-signals-ats) | Live job postings from Greenhouse, Lever, Ashby, Workday and other ATS boards, with `changeType` (baseline / new / changed / unchanged / closed), salaries, skills, departments, plus per-company hiring summaries | `companies` (required), `titleKeywords`, `departmentGroups`, `remoteOnly`, `postedWithinDays`, `maxJobsPerCompany`, `trackChanges` | `job-result` | $4.00 / 1,000 jobs |
+| [App Store ASO Intelligence](https://apify.com/spinodehong/app-store-aso-intelligence) | Keyword search rankings, tracked-app ranks with rank changes since the last run, top charts, and app metadata (ratings, versions, price) per country | `keywords`, `apps`, `countries`, `maxResultsPerKeyword`, `charts`, `chartGenre`, `chartLimit`, `trackChanges` | `app-intel` | $3.00 / 1,000 rows |
+| [Website Tech Stack Detector](https://apify.com/spinodehong/website-tech-stack-detector) | Detected technologies (CDN/hosting, JS frameworks, CMS, analytics, payments, CRM, pixels, auth, monitoring), `llms.txt` / AI-bot rules, `security.txt`, sitemaps, AI-readiness score, and stack changes between runs | `domains`, `checkAuxiliaryFiles`, `maxConcurrency`, `requestTimeoutMs`, `trackChanges` | `domain-profile` | $5.00 / 1,000 domains |
+| [Public Tenders & Procurement Intel](https://apify.com/spinodehong/public-tenders-procurement-intel) | Live public tenders and federal grant notices from UK Contracts Finder, EU TED and US Grants.gov, with buyer, country, deadline, estimated value, category codes, and new-notice flags | `sources`, `keywords`, `countries`, `cpvPrefixes`, `daysBack`, `minValue`, `maxResultsPerSource`, `onlyNew` | `tender-result` | $5.00 / 1,000 tenders |
+| [Shopify Store Catalog Monitor](https://apify.com/spinodehong/shopify-store-catalog-monitor) | Product catalogs with prices, compare-at prices, discounts, variant stock, and change events (price drops, restocks, out-of-stock, new launches) between runs | `stores`, `maxProductsPerStore`, `searchKeyword`, `onlyInStock`, `onlyChanges`, `trackChanges` | `product-result` | $2.00 / 1,000 products |
+
+Prices are the Apify Store list prices at the time of writing and can change; the Actor page is always authoritative. Apify may add a small default Actor-start charge.
+
+## Quickstart
+
+Get your API token from [Apify Console → Settings → API & Integrations](https://console.apify.com/settings/integrations) and export it. Never commit it.
+
+```bash
+export APIFY_TOKEN="your-apify-api-token"
+```
+
+Every example below calls the synchronous endpoint, which runs the Actor and returns the default dataset items in one response:
+
+```
+POST https://api.apify.com/v2/acts/<owner>~<actor-name>/run-sync-get-dataset-items
+Authorization: Bearer $APIFY_TOKEN
+Content-Type: application/json
+```
+
+### cURL
+
+```bash
+curl -sS -X POST \
+  "https://api.apify.com/v2/acts/spinodehong~company-hiring-signals-ats/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"companies":["stripe.com","https://jobs.lever.co/palantir"],"departmentGroups":["Engineering","Data & AI"],"maxJobsPerCompany":50}'
+```
+
+All five Actors: [`examples/curl/examples.sh`](examples/curl/examples.sh)
+
+### Node.js (ESM, Node 18+)
+
+```bash
+node examples/node/run_actor.mjs company-hiring-signals-ats
+```
+
+Uses native `fetch`, no dependencies. See [`examples/node/run_actor.mjs`](examples/node/run_actor.mjs).
+
+### Python 3
+
+```bash
+pip install requests
+python examples/python/run_actor.py company-hiring-signals-ats
+```
+
+See [`examples/python/run_actor.py`](examples/python/run_actor.py).
+
+### MCP (AI agents)
+
+Add the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp) to your MCP client with the five Actors preloaded, so an agent can call them directly:
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=actors,docs,spinodehong/company-hiring-signals-ats,spinodehong/app-store-aso-intelligence,spinodehong/website-tech-stack-detector,spinodehong/public-tenders-procurement-intel,spinodehong/shopify-store-catalog-monitor"
+    }
+  }
+}
+```
+
+Clients that support remote MCP over OAuth sign in on first use; no token goes in the config. See [`examples/mcp/apify_mcp_config.json`](examples/mcp/apify_mcp_config.json).
+
+For clients that only support stdio, run the server locally (it reads `APIFY_TOKEN` from the environment):
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "actors,docs,spinodehong/company-hiring-signals-ats,spinodehong/app-store-aso-intelligence,spinodehong/website-tech-stack-detector,spinodehong/public-tenders-procurement-intel,spinodehong/shopify-store-catalog-monitor"],
+      "env": { "APIFY_TOKEN": "${APIFY_TOKEN}" }
+    }
+  }
+}
+```
+
+## Example inputs
+
+**Company Hiring Signals (ATS)**
+```json
+{
+  "companies": ["stripe.com", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"],
+  "titleKeywords": ["engineer", "machine learning"],
+  "departmentGroups": ["Engineering", "Data & AI"],
+  "postedWithinDays": 30,
+  "maxJobsPerCompany": 50,
+  "trackChanges": true
+}
+```
+
+**App Store ASO Intelligence**
+```json
+{
+  "keywords": ["habit tracker", "streak tracker"],
+  "apps": ["6443918070"],
+  "countries": ["us", "gb"],
+  "maxResultsPerKeyword": 25,
+  "charts": ["top-free"],
+  "chartGenre": "health-fitness",
+  "chartLimit": 25
+}
+```
+
+**Website Tech Stack Detector**
+```json
+{
+  "domains": ["stripe.com", "linear.app", "notion.so"],
+  "checkAuxiliaryFiles": true,
+  "trackChanges": true
+}
+```
+
+**Public Tenders & Procurement Intel**
+```json
+{
+  "sources": ["uk-contracts-finder", "eu-ted", "us-grants-gov"],
+  "keywords": ["software", "data analytics"],
+  "daysBack": 30,
+  "maxResultsPerSource": 25,
+  "onlyNew": false
+}
+```
+
+**Shopify Store Catalog Monitor**
+```json
+{
+  "stores": ["allbirds.com", "gymshark.com"],
+  "maxProductsPerStore": 30,
+  "onlyChanges": false,
+  "trackChanges": true
+}
+```
+
+## Output highlights
+
+- **Hiring signals**: `companyName`, `title`, `changeType`, `departmentGroup`, `seniority`, `location`, `workplaceType`, `postedAt`, `salaryMin`, `salaryMax`, `salaryCurrency`, `skills`, `jobUrl`, `ats`. Per-company summaries are written to the `company-summaries` dataset.
+- **ASO**: `rowType`, `keyword`, `country`, `rank`, `previousRank`, `rankChange`, `appId`, `appName`, `developer`, `averageRating`, `ratingCount`, `version`, `appUrl`.
+- **Tech stack**: `domain`, `technologies`, `cdnHosting`, `jsFrameworks`, `cms`, `analytics`, `payments`, `hasLlmsTxt`, `aiBotsBlocked`, `aiReadinessScore`, `changeStatus`, `addedTechnologies`, `removedTechnologies`.
+- **Tenders**: `source`, `noticeId`, `title`, `buyerName`, `country`, `status`, `publishedAt`, `deadlineAt`, `estimatedValue`, `currency`, `categoryCodes`, `noticeUrl`, `isNew`.
+- **Shopify**: `storeDomain`, `title`, `vendor`, `productType`, `minPrice`, `maxPrice`, `compareAtPrice`, `discountPercent`, `inStock`, `changeStatus`, `changeEvents`, `priceDelta`, `productUrl`.
+
+## Change tracking
+
+Each Actor can compare the current run with a snapshot from the previous run (stored in a named key-value store) and label rows as new, changed, or unchanged. Schedule an Actor daily or weekly in Apify to turn it into a signal feed, for example new job openings, rank moves, tech-stack swaps, new tenders, or price drops.
+
+## Repository layout
+
+```
+.
+├── README.md
+├── LICENSE
+└── examples/
+    ├── curl/examples.sh
+    ├── mcp/apify_mcp_config.json
+    ├── node/run_actor.mjs
+    └── python/run_actor.py
+```
+
+## License
+
+[MIT](LICENSE) © 2026 Lucas Hong

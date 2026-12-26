@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=actors,docs,spinodehong/company-hiring-signals-ats,spinodehong/app-store-aso-intelligence,spinodehong/website-tech-stack-detector,spinodehong/public-tenders-procurement-intel,spinodehong/shopify-store-catalog-monitor"
+    }
+  }
+}
