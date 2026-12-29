@@ -28,6 +28,8 @@ To check your columns without running anything, try this fictional row:
 
 `Demo Co, Product Analyst, Analytics, Remote`
 
+[Download the offline workbook (.xlsx)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Greenhouse-preview.xlsx) to try three fictional job postings. In the Closure test tab, change G9 to `closed`. The result stays `RETRY` because page two failed. No Apify account or live run is needed.
+
 [Open the prefilled Greenhouse example](https://apify.com/spinodehong/company-hiring-signals-ats/examples/preview-greenhouse-jobs-for-google-sheets) to check the fields without copying JSON. Viewing the example costs nothing. Running it is billed separately.
 
 For live data, open [Company Hiring Signals](https://apify.com/spinodehong/company-hiring-signals-ats) and replace the entire JSON input with `{"companies":["greenhouse:stripe"],"maxJobsPerCompany":10,"trackChanges":false,"includeClosedJobs":false,"includeDescription":false}`. Ten billable jobs cost $0.04 plus the Actor start charge. Export as CSV for Google Sheets. This limited sample cannot identify closed jobs.
