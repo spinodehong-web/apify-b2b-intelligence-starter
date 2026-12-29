@@ -20,6 +20,16 @@ Prices are the Apify Store list prices at the time of writing and can change; th
 
 ## Quickstart
 
+**Preview Greenhouse jobs in Google Sheets**
+
+To check your columns without running anything, try this fictional row:
+
+`companyName, title, department, location`
+
+`Demo Co, Product Analyst, Analytics, Remote`
+
+For live data, open [Company Hiring Signals](https://apify.com/spinodehong/company-hiring-signals-ats) and replace the entire JSON input with `{"companies":["greenhouse:stripe"],"maxJobsPerCompany":10,"trackChanges":false,"includeClosedJobs":false,"includeDescription":false}`. Ten billable jobs cost $0.04 plus the Actor start charge. Export as CSV for Google Sheets. This limited sample cannot identify closed jobs.
+
 Get your API token from [Apify Console → Settings → API & Integrations](https://console.apify.com/settings/integrations) and export it. Never commit it.
 
 ```bash
