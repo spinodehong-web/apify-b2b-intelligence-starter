@@ -30,6 +30,19 @@ C is missing from the board. Verify the original application link before reporti
 
 [Get the offline demo](examples/Greenhouse-closure-check.html) via **Download raw file**, then open the saved HTML in your browser. It uses fictional jobs and makes no requests when you switch outcomes. [Try the spreadsheet or preview the Greenhouse input](#quickstart). Live runs are billed separately.
 
+## Would faster job alerts help?
+
+A “backend” title filter skips Software Engineer II and keeps Principal Backend Engineer. Which one fits a mid-level Python developer?
+
+<details>
+<summary>Check the match and compare alert times</summary>
+
+The first description mentions Python backend work. The second role is too senior. For jobs you would apply to, compare when each alert arrived for the same employer and job ID. Count jobs seen by only one source separately.
+
+</details>
+
+[Open the offline alert and cost demo](examples/Backend-alert-check.html), choose **Download raw file**, then open the saved HTML in your browser. Try changing 60 billable rows per check from daily to hourly. Unchanged open jobs can be billed again. The demo uses fictional data, sends no alerts and starts no live runs. [Check current pricing](https://apify.com/spinodehong/company-hiring-signals-ats/pricing) before running.
+
 ## The Actors
 
 | Actor | What it returns | Main input fields | Billing event | Price |
