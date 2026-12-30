@@ -34,6 +34,8 @@ In our offline test, page two failed after 20 results. We kept the last complete
 
 </details>
 
+[Download the offline Workday trial](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-trial.html) and open it in your browser. Try four checks, then paste a public Workday board URL to generate the JSON for one board. The file checks the URL format locally. It never contacts the employer or starts a run.
+
 [Preview the input](https://apify.com/spinodehong/company-hiring-signals-ats/input-schema) for free. For a live comparison, replace both starter entries with one public Workday board URL, turn on `trackChanges` and `includeClosedJobs`, and reuse the same snapshot store. Keep the one-row limit. Compare `openJobs` in `COMPANY_SUMMARIES` across complete checks. Two checks with one billable row each cost $0.008 plus start charges.
 
 ## Did the job really close?
