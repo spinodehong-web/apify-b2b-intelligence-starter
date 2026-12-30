@@ -6,6 +6,21 @@ All five Actors read **public** data sources (public ATS job boards, Apple's pub
 
 > Deep dive on DEV.to: [5 zero-proxy public data pipelines for AI agents & B2B intelligence (ATS, ASO, tech stack, tenders)](https://dev.to/spinodehong/5-zero-proxy-public-data-pipelines-for-ai-agents-b2b-intelligence-ats-aso-tech-stack-tenders-3hg2)
 
+## How to track hiring trends by company
+
+A fictional Greenhouse board has 11 open jobs on both Monday and Friday. Did hiring activity change?
+
+<details>
+<summary>Compare engineering and sales openings</summary>
+
+Engineering went from 8 to 7 and sales went from 3 to 4. One posting disappeared and another appeared. A failed check on Wednesday tells us nothing about closures. Compare the two complete checks. These counts alone cannot tell us how many people were hired.
+
+</details>
+
+For a small [Apify trial](https://apify.com/spinodehong/company-hiring-signals-ats), set `trackChanges` and `outputCompanySummaries` to `true` and `maxJobsPerCompany` to `1`. This limits open job rows while keeping board totals. Check `RUN_SUMMARY` for failures and `COMPANY_SUMMARIES` for the top five reported departments. Inferred groups can differ from employer labels.
+
+[Try the offline calculator](#would-faster-job-alerts-help) with 25 billable rows once a day. At $0.004 per row, 30 days cost $3 in row fees plus start charges. Unchanged rows can count again.
+
 ## Did the job really close?
 
 Yesterday’s list had A, B and C. Today you see A and B. What should your hiring alert say?
