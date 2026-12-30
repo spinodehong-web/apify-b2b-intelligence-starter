@@ -6,6 +6,30 @@ All five Actors read **public** data sources (public ATS job boards, Apple's pub
 
 > Deep dive on DEV.to: [5 zero-proxy public data pipelines for AI agents & B2B intelligence (ATS, ASO, tech stack, tenders)](https://dev.to/spinodehong/5-zero-proxy-public-data-pipelines-for-ai-agents-b2b-intelligence-ats-aso-tech-stack-tenders-3hg2)
 
+## Did the job really close?
+
+Yesterday’s list had A, B and C. Today you see A and B. What should your hiring alert say?
+
+<details>
+<summary>Page two timed out</summary>
+
+Retry. Keep the last complete list and suppress the closure alert for C.
+</details>
+
+<details>
+<summary>All three jobs returned on retry</summary>
+
+No change. C was already on the saved list, so it should not trigger a new-job alert.
+</details>
+
+<details>
+<summary>A complete check found only A and B</summary>
+
+C is missing from the board. Verify the original application link before reporting that hiring ended.
+</details>
+
+[Get the offline demo](examples/Greenhouse-closure-check.html) via **Download raw file**, then open the saved HTML in your browser. It uses fictional jobs and makes no requests when you switch outcomes. [Try the spreadsheet or preview the Greenhouse input](#quickstart). Live runs are billed separately.
+
 ## The Actors
 
 | Actor | What it returns | Main input fields | Billing event | Price |

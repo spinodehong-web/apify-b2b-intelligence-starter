@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Did the job close? A hiring alert check · Spinode</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142836;background:#f3f6f5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:938px;margin:auto;padding:30px 26px 40px}
+header,footer,.row{display:flex;gap:16px;justify-content:space-between;align-items:center}
+header{padding-bottom:16px;border-bottom:1px solid #c9d6d5;font-size:14px}
+strong.logo{font-size:19px;letter-spacing:-.04em}
+small,.meta,footer{color:#475f6b;font-size:14px}
+h1{margin:30px 0 8px;font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.045em}
+p{margin:6px 0 14px}h2{font-size:21px;letter-spacing:-.035em;line-height:1.3;margin:0 0 10px}
+section,fieldset{margin:22px 0 0;background:white;border:1px solid #d1dcd9;border-radius:16px;padding:24px;min-width:0}
+fieldset{position:relative}
+.sr,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#edf2f4;border-radius:11px;padding:5px}
+label{padding:11px 6px;cursor:pointer;text-align:center;font-weight:650;font-size:14px;border-radius:8px}
+label:hover{background:#dce7ec}
+#fail:checked~.controls [for=fail],#recover:checked~.controls [for=recover],#gone:checked~.controls [for=gone]{background:#133849;color:white}
+#fail:focus-visible~.controls [for=fail],#recover:focus-visible~.controls [for=recover],#gone:focus-visible~.controls [for=gone],a:focus-visible{outline:3px solid #1771d7;outline-offset:3px}
+.case{display:none}
+#fail:checked~.out .failed,#recover:checked~.out .recovered,#gone:checked~.out .absent{display:block}
+.row{padding:13px 0;border-bottom:1px solid #e3eae9;line-height:1.35}
+.row span:last-child{text-align:right;font-weight:650}
+.row span:first-child{color:#516873}
+b{color:#102f3c}
+.result{border-radius:10px;padding:16px 18px;background:#e5f6ed;color:#114a3d;margin-top:18px}
+.result p{margin:5px 0 0}.result strong{font-size:18px}.failed .result{background:#fff3d6;color:#704200}
+.absent .result{background:#eaf0ff;color:#1e3f7a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{display:flex;flex-direction:column;align-items:flex-start}
+article p{font-size:15px;flex-grow:1}
+a{color:#12516f;font-weight:650;text-underline-offset:3px}
+a.link{background:#12394c;padding:10px 16px;color:#fff;border-radius:8px;text-decoration:none}
+a.link:hover{background:#1c526a}
+a.secondary{color:#12394c;background:#e4eef2}a.secondary:hover{background:#d1e5ee}
+code{font:600 14px ui-monospace,monospace}
+.details{margin:15px 0 0;padding-top:15px;border-top:1px solid #e3eae9}
+footer{margin:16px 2px;align-items:baseline;flex-wrap:wrap}
+@media(max-width:640px){main{padding:18px 13px}section,fieldset{padding:15px}header{flex-wrap:wrap;gap:2px}.grid{grid-template-columns:1fr}label{padding:9px 2px;font-size:13px}.row{gap:10px;font-size:14px}.row span:first-child{flex:0 0 35%}footer{gap:6px}}
+@media print{body{background:white}section,fieldset{break-inside:avoid}a.link{color:#133849}}
+</style>
+</head>
+<body>
+<main>
+<header><strong class="logo">Spinode</strong><span class="meta">Hiring alerts &nbsp; / &nbsp; Offline demo</span></header>
+<h1>Did the job really close?</h1>
+<p>Yesterday, a fictional employer listed three roles. Today, a recruiter sees only two. Should the team remove the third role from its watchlist?</p>
+<fieldset>
+<legend class="sr">Choose what happened on the next check</legend>
+<h2>Try each outcome</h2>
+<input type="radio" name="fetch" id="fail" checked><input type="radio" name="fetch" id="recover"><input type="radio" name="fetch" id="gone">
+<div class="controls">
+<label for="fail">Page 2 fails</label>
+<label for="recover">All 3 return</label>
+<label for="gone">Only 2 remain</label>
+</div>
+<div class="row"><span>Last complete list</span><span>A · B · C</span></div>
+<div class="out" aria-live="polite">
+<div class="case failed">
+<div class="row"><span>Latest check</span><span>A · B &nbsp; / &nbsp; Page 2 timed out</span></div>
+<div class="row"><span>Saved list</span><span>A · B · C</span></div>
+<div class="result"><strong>RETRY · No closure alert</strong><p>Keep the last complete list. C is unverified. Check the employer’s page before telling a candidate the role is open or closed.</p></div>
+</div>
+<div class="case recovered">
+<div class="row"><span>Latest check</span><span>A · B · C &nbsp; / &nbsp; Complete</span></div>
+<div class="row"><span>Saved list</span><span>A · B · C</span></div>
+<div class="result"><strong>No change · No duplicate alert</strong><p>C was in the last complete list. Finding it again after a timeout should not trigger a new-job alert.</p></div>
+</div>
+<div class="case absent">
+<div class="row"><span>Latest check</span><span>A · B &nbsp; / &nbsp; Complete</span></div>
+<div class="row"><span>Saved list</span><span>A · B</span></div>
+<div class="result"><strong>Review C · Missing from the board</strong><p>A complete check confirms C has left the public list. Verify the original application link before reporting that hiring ended.</p></div>
+</div>
+</div>
+<p class="meta details">These examples start from the same three jobs. They use fictional IDs and simulate a paging failure. No live requests or account are needed to switch outcomes.</p>
+</fieldset>
+<section>
+<div class="grid">
+<article><h2>Test a false closure in Excel</h2>
+<p>In the <b>Closure test</b> tab, change <code>G9</code> to <code>closed</code>. Cell <code>I9</code> should still show <code>RETRY</code> because page two failed. This checks the first outcome only.</p>
+<a class="link" href="https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Greenhouse-preview.xlsx" target="_blank" rel="noopener noreferrer">Download the workbook (.xlsx)</a></article>
+<article><h2>Check your export columns</h2>
+<p>Preview the Greenhouse example on Apify for free. It limits results to ten jobs and turns tracking off. Use it to review fields only. A capped sample cannot establish closures.</p>
+<a class="link secondary" href="https://apify.com/spinodehong/company-hiring-signals-ats/examples/preview-greenhouse-jobs-for-google-sheets" target="_blank" rel="noopener noreferrer">View the prefilled example</a></article>
+</div>
+<p class="meta details">Both links require internet access. Starting a live run is a separate, billable action. At $4 per 1,000 billable jobs, ten cost $0.04 plus the start fee. Check <a href="https://apify.com/spinodehong/company-hiring-signals-ats/pricing" target="_blank" rel="noopener noreferrer">current pricing</a> before running.</p>
+</section>
+<footer><span>Spinode · Fictional data</span><a href="https://apify.com/spinodehong/company-hiring-signals-ats" rel="noopener noreferrer" target="_blank">Explore the Workday &amp; Greenhouse tracker →</a></footer>
+</main>
+</body></html>
