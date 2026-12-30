@@ -17,7 +17,7 @@ Engineering went from 8 to 7 and sales went from 3 to 4. One posting disappeared
 
 </details>
 
-For a small [Apify trial](https://apify.com/spinodehong/company-hiring-signals-ats), set `trackChanges` and `outputCompanySummaries` to `true` and `maxJobsPerCompany` to `1`. This limits open job rows while keeping board totals. Check `RUN_SUMMARY` for failures and `COMPANY_SUMMARIES` for the top five reported departments. Inferred groups can differ from employer labels.
+[Preview the prefilled Greenhouse setup](https://apify.com/spinodehong/company-hiring-signals-ats/examples/track-greenhouse-hiring-trends-by-company) for free. Live checks are billed separately. The Jobs view shows at most one open posting. For board totals, open Company hiring summaries. Compare two successful checks. If a department drops out of the top five, its count is unknown.
 
 [Try the offline calculator](#would-faster-job-alerts-help) with 25 billable rows once a day. At $0.004 per row, 30 days cost $3 in row fees plus start charges. Unchanged rows can count again.
 
