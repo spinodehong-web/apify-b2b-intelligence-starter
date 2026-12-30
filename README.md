@@ -21,6 +21,21 @@ Engineering went from 8 to 7 and sales went from 3 to 4. One posting disappeared
 
 [Try the offline calculator](#would-faster-job-alerts-help) with 25 billable rows once a day. At $0.004 per row, 30 days cost $3 in row fees plus start charges. Unchanged rows can count again.
 
+## How to read Workday hiring trends
+
+A fictional Workday board has 25 postings, five in Boston. You paste a link filtered to Boston and set `maxJobsPerCompany` to `1`. Does the company summary show 1, 5 or 25?
+
+<details>
+<summary>Check the count and see what happens if page two fails</summary>
+
+**25.** The tracker reads the whole board. The location filter in the URL does not carry over. The limit controls open job rows. A single row cannot tell you whether a particular posting is still open.
+
+In our offline test, page two failed after 20 results. We kept the last complete count of 25 and treated the current count as unknown. When all 25 returned, none appeared new. The next complete check found 24. One ID was missing. Check the application page before reporting a closure.
+
+</details>
+
+[Preview the input](https://apify.com/spinodehong/company-hiring-signals-ats/input-schema) for free. For a live comparison, replace both starter entries with one public Workday board URL, turn on `trackChanges` and `includeClosedJobs`, and reuse the same snapshot store. Keep the one-row limit. Compare `openJobs` in `COMPANY_SUMMARIES` across complete checks. Two checks with one billable row each cost $0.008 plus start charges.
+
 ## Did the job really close?
 
 Yesterday’s list had A, B and C. Today you see A and B. What should your hiring alert say?
