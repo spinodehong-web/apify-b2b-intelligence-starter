@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Workday hiring trends · Offline trial</title>
+<title>Workday closed jobs tracker · Offline trial</title>
 <style>
 :root{--ink:#102d3f;--muted:#425968;--teal:#076957;--border:#c8d7d9;--white:#fff}
 *{box-sizing:border-box}
@@ -49,14 +49,33 @@ a{color:#006552;font-weight:660;text-underline-offset:3px}
 .cost{font-size:15px;padding-top:14px;border-top:1px solid var(--border);margin-bottom:0}
 #copied{display:block;margin-top:8px}
 @media(max-width:730px){main{margin-top:15px}.grid{grid-template-columns:1fr;gap:15px}nav{grid-template-columns:1fr 1fr;gap:7px}nav button{padding:10px;font-size:14px}.metrics{gap:15px}#dots{max-width:390px}}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:4px 0 12px}
+.cases button{font-size:14px;padding:10px;line-height:1.4}
+.cases button[aria-pressed=true]{border-color:#076957;color:#006551;background:#e2f7ee;box-shadow:inset 0 0 0 1px #076957}
+#story{min-height:3em}
+#dots{display:flex;gap:4px;height:40px;align-items:stretch}
+#dots span{min-width:0;aspect-ratio:auto;flex:1}
+#dots span.stopped{border:2px solid #b16e0b}
+#dots span.skipped{background:#e2eaec}
+#dots span.gone{background:linear-gradient(125deg,#119680 58%,#d9eced 58%);border:1px dotted #376461}
+#legend{display:block;min-height:2.6em}
+#report{margin:12px 0 0;font-size:15px}
+@media(max-width:500px){.metrics{gap:8px 16px}.metrics b{font-size:23px}#dots{gap:2px}#story{min-height:0}}
 </style>
 </head>
 <body>
 <main>
-<header><b>Spinode / Hiring trends</b><small>Offline exercise · Fictional jobs · No sign-in</small></header>
-<h1>Did five Workday jobs close?</h1>
-<p>Yesterday the board listed 25 jobs. Today the first page returned 20 and the second page timed out. Decide which number to trust.</p>
+<header><b>Spinode / Workday closed jobs tracker</b><small>Offline exercise · Fictional jobs · No sign-in</small></header>
+<h1>Which jobs actually disappeared?</h1>
+<p>A board that stops responding can look like a hiring freeze. Pick a fictional board, then step through four checks to see when a missing job is worth investigating.</p>
 <section aria-label="Compare four checks">
+<div class="cases" role="group" aria-label="Fictional board and rate limit">
+<button aria-pressed="false">4 jobs · Page 1</button>
+<button aria-pressed="false">25 jobs · Page 2</button>
+<button aria-pressed="true">345 jobs · Page 5</button>
+<button aria-pressed="false">345 jobs · Page 8</button>
+</div>
+<p id="story"></p>
 <nav aria-label="Check history">
 <button aria-pressed="false">1 · Baseline</button>
 <button aria-pressed="true">2 · Page failed</button>
@@ -65,17 +84,18 @@ a{color:#006552;font-weight:660;text-underline-offset:3px}
 </nav>
 <div class="grid" aria-live="polite">
 <div>
-<div class="metrics"><small>Rows fetched<b id="fetched"></b></small><small>Open now<b id="now"></b></small><small>Saved total<b id="saved"></b></small></div>
+<div class="metrics"><small>Rows read<b id="fetched"></b></small><small>Open now<b id="now"></b></small><small>Saved total<b id="saved"></b></small></div>
 <div id="dots" aria-hidden="true"></div>
 <small id="legend"></small>
 </div>
 <div class="status" id="panel"><h2 id="decision"></h2><p id="reason"></p><small id="status"></small></div>
 </div>
-<p class="detail">These counts cover the whole board. A one-row sample cannot tell you whether a specific job is still open. A listing is not evidence of a hire.</p>
+<p class="detail">Each bar represents a page of up to 20 listings. This exercise assumes unchanged IDs until the final check. All jobs and responses are simulated.</p>
+<p id="report">Would a flat total hide a change? <a href="https://github.com/spinodehong-web/apify-b2b-intelligence-starter/blob/main/examples/Workday-monthly-brief.md" target="_blank" rel="noopener noreferrer">Read the sample monthly hiring report ↗</a></p>
 </section>
 <section>
 <h2>Prepare a two-check trial</h2>
-<p>Paste a public Workday board address. This page checks its format locally. It never visits the board, uploads your input or starts a run.</p>
+<p>Choose a small public Workday board you have permission to check. Even page one can return HTTP 429. A one-row limit still requires reading every page. This exercise checks the URL format locally. It never visits the board, uploads your input or starts a run.</p>
 <div class="grid">
 <div>
 <label for="board">Public board URL</label>
@@ -89,39 +109,50 @@ a{color:#006552;font-weight:660;text-underline-offset:3px}
 <small id="copied" role="status"></small>
 </div>
 </div>
-<p>Check <code>RUN_SUMMARY</code> first. Compare <code>openJobs</code> and <code>topDepartmentGroups</code> in <code>COMPANY_SUMMARIES</code> only when the board status is <code>ok</code> and <code>limitReached</code> is false. Groups are inferred from titles.</p>
-<p class="cost"><b>Offline cost $0.</b> Live runs are optional and billed separately. Two checks with one billable open job each cost $0.008 in row fees plus start charges. Unchanged jobs can count again. Closed rows are separate. <a href="https://apify.com/spinodehong/company-hiring-signals-ats/input-schema" target="_blank" rel="noopener noreferrer">Preview input fields on Apify ↗</a></p>
+<p>Check <code>RUN_SUMMARY</code> first. If the board status is <code>ok</code> and <code>limitReached</code> is false, review <code>closed</code> rows in Hiring changes. Open each application link to verify it. For trends, compare <code>openJobs</code> and <code>topDepartmentGroups</code> in <code>COMPANY_SUMMARIES</code> across complete checks. Groups are inferred from titles.</p>
+<p class="cost"><b>Offline cost $0.</b> Live runs are optional and billed separately. Two checks with one billable open job each cost $0.008 in row fees plus start charges. Unchanged jobs can count again. Closed rows add no job fee. A failed check can still incur a start charge. <a href="https://apify.com/spinodehong/company-hiring-signals-ats/input-schema" target="_blank" rel="noopener noreferrer">Preview input fields on Apify ↗</a></p>
 </section>
 </main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
 const choices=Array.from(document.querySelectorAll('nav button'));
-const states=[
- [25,'25',25,'25 postings recorded','Start with a complete check','Save all 25 IDs. The one-row output setting limits the sample you see. It does not shrink the saved board.','ok · Baseline saved'],
- [20,'Unknown',25,'20 retrieved · 5 unseen on the failed page','Keep the last complete snapshot','Do not report a drop. The last five IDs have not been checked. Retry the board before deciding if anything changed.','fetch-failed · 0 closure alerts'],
- [25,'25',25,'25 postings retrieved again','No new jobs','All 25 IDs match the last complete check. The five on page two should not appear as new listings.','ok · 0 new · 0 missing'],
- [24,'24',24,'24 retrieved · 1 absent on a complete check','Verify the missing ID','The engineering group still has 20 postings. Sales went from five to four. Check the original application page before telling anyone the job closed.','ok · 1 missing ID']
-];
+const presets=Array.from(document.querySelectorAll('.cases button'));
+const boards=[[4,1],[25,2],[345,5],[345,8]];
+let selected=2;
 function show(i){
+ const [total,stop]=boards[selected];
+ const pages=Math.ceil(total/20),seen=(stop-1)*20,unseen=total-seen;
+ const states=[
+  [total,total,total,'All '+pages+' pages complete.','Save the baseline','The tracker compares IDs across the entire board. Exporting one open job still saves all '+total+' IDs.','ok · First complete check'],
+  [seen,'Unknown',total,'Page '+stop+' failed. '+(pages-stop)+' later pages skipped.','Send zero closure alerts',unseen+' listings remain unverified. Keep the last complete snapshot and mark today’s count unknown. Check again later.','fetch-failed · No snapshot update'],
+  [total,total,total,'All '+pages+' pages complete.','No new jobs','All '+total+' IDs match the baseline. The '+unseen+' listings missed in the failed check were already present.','ok · 0 new · 0 missing'],
+  [total-1,total-1,total-1,'Last page returned one fewer listing.','Check one missing ID','This time every page loaded. The last posting ID is absent. Check its original application page before calling the job closed. A removal does not prove a hire.','ok · 1 missing ID']
+ ];
  const data=states[i];
+ if(pages===1 && (i===0||i===2))data[3]='One complete page.';
+ if(stop===pages && i===1)data[3]='Page '+stop+' failed. No further pages requested.';
+ el('story').textContent='The baseline had '+total+' jobs. The next check returns HTTP 429 on page '+stop+' of '+pages+' and cannot finish.';
  choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ presets.forEach((b,n)=>b.setAttribute('aria-pressed',String(selected===n)));
  ['fetched','now','saved','legend','decision','reason','status'].forEach((key,n)=>el(key).textContent=data[n]);
  el('panel').className=i===1?'status warn':'status';
  el('dots').replaceChildren();
- for(let n=0;n<25;n++){
+ for(let n=1;n<=pages;n++){
   const cell=document.createElement('span');
-  if(n>=data[0])cell.className=i===1?'gap':'gone';
+  if(i===1 && n>=stop)cell.className=n===stop?'gap stopped':'skipped';
+  if(i===3 && n===pages)cell.className='gone';
   el('dots').appendChild(cell);
  }
 }
 choices.forEach((b,n)=>b.addEventListener('click',()=>show(n)));
+presets.forEach((b,n)=>b.addEventListener('click',()=>{selected=n;show(1)}));
 show(1);
 function trial(value){
  const raw=value.trim();
  const match=/^https:\/\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.wd\d+\.myworkdayjobs\.com)\/(?:[a-z]{2}-[a-z]{2}\/)?([a-z0-9_-]+)\/?$/i.exec(raw);
  if(!match||/^(?:[a-z]{2}-[a-z]{2}|job|wday|apply|login)$/i.test(match[2]))return null;
- return {companies:['https://'+match[1].toLowerCase()+'/'+match[2]],maxJobsPerCompany:1,trackChanges:true,includeClosedJobs:true,outputCompanySummaries:true,includeDescription:false,snapshotStoreName:'workday-trend-trial-v1'};
+ return {companies:['https://'+match[1].toLowerCase()+'/'+match[2]],maxJobsPerCompany:1,trackChanges:true,includeClosedJobs:true,outputCompanySummaries:true,includeDescription:false,snapshotStoreName:'workday-closure-trial-v1'};
 }
 function update(){
  const raw=el('board').value, settings=trial(raw);

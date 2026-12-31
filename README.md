@@ -34,7 +34,7 @@ In our offline test, page two failed after 20 results. We kept the last complete
 
 </details>
 
-[Download the offline Workday trial (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-trial.zip). Unzip it and open `Workday-trial.html` in your browser. Try four checks, then paste a public Workday board URL to generate the JSON for one board. The file checks the URL format locally. It never contacts the employer or starts a run.
+[Download the offline Workday closed jobs tracker demo (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-trial.zip). Unzip it and open `Workday-trial.html`. If page five fails after 80 of 345 fictional jobs, should you flag 265 closures? Try the failed check and the recovery. You can also test a failure on page one and prepare input for your own public board. The file checks the URL format locally and never starts a run.
 
 [Read the sample Workday hiring report](examples/Workday-monthly-brief.md) to see how engineering gained an opening and sales lost one while the total stayed at 25.
 
