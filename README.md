@@ -123,12 +123,14 @@ Content-Type: application/json
 
 ### cURL
 
+This live request returns at most one open job per board. Two billable rows cost $0.008 plus the start charge. It leaves saved snapshots untouched. To test closure alerts without a live run, [try the offline Workday demo](#did-the-job-really-close).
+
 ```bash
 curl -sS -X POST \
   "https://api.apify.com/v2/acts/spinodehong~company-hiring-signals-ats/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"companies":["stripe.com","https://jobs.lever.co/palantir"],"departmentGroups":["Engineering","Data & AI"],"maxJobsPerCompany":50}'
+  -d '{"companies":["greenhouse:stripe","lever:palantir"],"trackChanges":false,"includeClosedJobs":false,"outputCompanySummaries":false,"includeDescription":false,"maxJobsPerCompany":1}'
 ```
 
 All five Actors: [`examples/curl/examples.sh`](examples/curl/examples.sh)
