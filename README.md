@@ -62,6 +62,8 @@ No change. C was already on the saved list, so it should not trigger a new-job a
 C is missing from the board. Verify the original application link before reporting that hiring ended.
 </details>
 
+[Try the Workday version offline (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-trial.zip). Unzip it and open `Workday-trial.html`. Choose **345 jobs · Page 5**, then **3 · Recovered**. The 265 unchecked postings trigger no closure alerts. When they return, none look new. This example uses fictional jobs and needs no account or live run.
+
 [Get the offline demo](examples/Greenhouse-closure-check.html) via **Download raw file**, then open the saved HTML in your browser. It uses fictional jobs and makes no requests when you switch outcomes. [Try the spreadsheet or preview the Greenhouse input](#quickstart). Live runs are billed separately.
 
 ## Would faster job alerts help?
