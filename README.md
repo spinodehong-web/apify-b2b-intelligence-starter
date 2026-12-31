@@ -6,6 +6,8 @@ All five Actors read **public** data sources (public ATS job boards, Apple's pub
 
 > Deep dive on DEV.to: [5 zero-proxy public data pipelines for AI agents & B2B intelligence (ATS, ASO, tech stack, tenders)](https://dev.to/spinodehong/5-zero-proxy-public-data-pipelines-for-ai-agents-b2b-intelligence-ats-aso-tech-stack-tenders-3hg2)
 
+**Did a Workday posting close?** [Try the offline exercise (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-posting-21.zip). Unzip it and open `Workday-posting-21.html`. Two checks each returned 25 rows, but one listed a posting twice. Decide whether to send a closure alert. The jobs are fictional. No account or live run is needed.
+
 ## How to track hiring trends by company
 
 A fictional Greenhouse board has 11 open jobs on both Monday and Friday. Did hiring activity change?
@@ -142,7 +144,7 @@ curl -sS -X POST \
   -d '{"companies":["greenhouse:stripe","lever:palantir"],"trackChanges":false,"includeClosedJobs":false,"outputCompanySummaries":false,"includeDescription":false,"maxJobsPerCompany":1}'
 ```
 
-All five Actors: [`examples/curl/examples.sh`](examples/curl/examples.sh)
+To try only the hiring tracker, run `bash examples/curl/examples.sh hiring` or use the Node.js or Python command below. The [shell script](examples/curl/examples.sh) runs all five Actors if you omit `hiring`. Each live run is billed separately.
 
 ### Node.js (ESM, Node 18+)
 
@@ -193,7 +195,10 @@ For clients that only support stdio, run the server locally (it reads `APIFY_TOK
 
 ## Example inputs
 
-**Company Hiring Signals (ATS)**
+**Company Hiring Signals (ATS) with filters and change tracking**
+
+This larger example saves snapshots and returns up to 150 open job rows across three boards. At $0.004 per row, that costs up to $0.60 plus a start fee. For a smaller first run, use the [two-board example](#curl).
+
 ```json
 {
   "companies": ["stripe.com", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"],
@@ -250,7 +255,7 @@ For clients that only support stdio, run the server locally (it reads `APIFY_TOK
 
 ## Output highlights
 
-- **Hiring signals**: `companyName`, `title`, `changeType`, `departmentGroup`, `seniority`, `location`, `workplaceType`, `postedAt`, `salaryMin`, `salaryMax`, `salaryCurrency`, `skills`, `jobUrl`, `ats`. Per-company summaries are written to the `company-summaries` dataset.
+- **Hiring signals**: `companyName`, `title`, `changeType`, `departmentGroup`, `seniority`, `location`, `workplaceType`, `postedAt`, `salaryMin`, `salaryMax`, `salaryCurrency`, `skills`, `jobUrl`, `ats`. Check `RUN_SUMMARY` for failed boards before comparing totals in `COMPANY_SUMMARIES`. Enable `outputCompanySummaries` to also append summaries to the `company-summaries` dataset.
 - **ASO**: `rowType`, `keyword`, `country`, `rank`, `previousRank`, `rankChange`, `appId`, `appName`, `developer`, `averageRating`, `ratingCount`, `version`, `appUrl`.
 - **Tech stack**: `domain`, `technologies`, `cdnHosting`, `jsFrameworks`, `cms`, `analytics`, `payments`, `hasLlmsTxt`, `aiBotsBlocked`, `aiReadinessScore`, `changeStatus`, `addedTechnologies`, `removedTechnologies`.
 - **Tenders**: `source`, `noticeId`, `title`, `buyerName`, `country`, `status`, `publishedAt`, `deadlineAt`, `estimatedValue`, `currency`, `categoryCodes`, `noticeUrl`, `isNew`.

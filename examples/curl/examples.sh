@@ -33,11 +33,12 @@ want() { [[ "${WHICH}" == "all" || "${WHICH}" == "$1" ]]; }
 # 1. Company Hiring Signals (ATS) - https://apify.com/spinodehong/company-hiring-signals-ats
 if want hiring; then
   run "company-hiring-signals-ats" '{
-    "companies": ["stripe.com", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"],
-    "titleKeywords": ["engineer"],
-    "departmentGroups": ["Engineering", "Data & AI"],
-    "maxJobsPerCompany": 25,
-    "trackChanges": true
+    "companies": ["greenhouse:stripe", "lever:palantir"],
+    "trackChanges": false,
+    "includeClosedJobs": false,
+    "outputCompanySummaries": false,
+    "includeDescription": false,
+    "maxJobsPerCompany": 1
   }'
 fi
 

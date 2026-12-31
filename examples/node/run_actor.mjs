@@ -14,11 +14,12 @@ const OWNER = "spinodehong";
 // Example inputs. Field names match each Actor's input_schema.json.
 const INPUTS = {
   "company-hiring-signals-ats": {
-    companies: ["stripe.com", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"],
-    titleKeywords: ["engineer"],
-    departmentGroups: ["Engineering", "Data & AI"],
-    maxJobsPerCompany: 25,
-    trackChanges: true,
+    companies: ["greenhouse:stripe", "lever:palantir"],
+    trackChanges: false,
+    includeClosedJobs: false,
+    outputCompanySummaries: false,
+    includeDescription: false,
+    maxJobsPerCompany: 1,
   },
   "app-store-aso-intelligence": {
     keywords: ["habit tracker", "streak tracker"],

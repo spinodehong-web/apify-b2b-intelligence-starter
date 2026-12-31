@@ -22,11 +22,12 @@ OWNER = "spinodehong"
 # Example inputs. Field names match each Actor's input_schema.json.
 INPUTS = {
     "company-hiring-signals-ats": {
-        "companies": ["stripe.com", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/openai"],
-        "titleKeywords": ["engineer"],
-        "departmentGroups": ["Engineering", "Data & AI"],
-        "maxJobsPerCompany": 25,
-        "trackChanges": True,
+        "companies": ["greenhouse:stripe", "lever:palantir"],
+        "trackChanges": False,
+        "includeClosedJobs": False,
+        "outputCompanySummaries": False,
+        "includeDescription": False,
+        "maxJobsPerCompany": 1,
     },
     "app-store-aso-intelligence": {
         "keywords": ["habit tracker", "streak tracker"],
