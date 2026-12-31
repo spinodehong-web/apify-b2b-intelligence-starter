@@ -62,6 +62,15 @@ No change. C was already on the saved list, so it should not trigger a new-job a
 C is missing from the board. Verify the original application link before reporting that hiring ended.
 </details>
 
+<details>
+<summary>Workday returned 25 rows. Did posting 21 close?</summary>
+
+Two Data Engineer postings in London had different IDs. Page two repeated posting 20 and skipped posting 21. The count still matched, but only 24 paths were distinct. Keep the last complete list. When all 25 IDs returned in our offline test, none triggered a new-job alert.
+
+[Try the duplicate posting exercise (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-posting-21.zip). Unzip it and open `Workday-posting-21.html`. Pick one of three actions. The exercise uses fictional jobs and needs no account or live run.
+
+</details>
+
 [Try the Workday version offline (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-trial.zip). Unzip it and open `Workday-trial.html`. Choose **345 jobs · Page 5**, then **3 · Recovered**. The 265 unchecked postings trigger no closure alerts. When they return, none look new. This example uses fictional jobs and needs no account or live run.
 
 [Get the offline demo](examples/Greenhouse-closure-check.html) via **Download raw file**, then open the saved HTML in your browser. It uses fictional jobs and makes no requests when you switch outcomes. [Try the spreadsheet or preview the Greenhouse input](#quickstart). Live runs are billed separately.
