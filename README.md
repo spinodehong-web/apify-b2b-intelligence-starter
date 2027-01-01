@@ -2,11 +2,13 @@
 
 Zero-proxy B2B intelligence and AI-agent data pipelines built on five live [Apify Store](https://apify.com/spinodehong) Actors: ATS hiring signals, App Store ASO, website tech-stack detection, public tenders, and Shopify catalog monitoring.
 
-All five Actors read **public** data sources (public ATS job boards, Apple's public App Store APIs, public website files, official government procurement APIs, and public Shopify `/products.json` feeds). They need **no proxies and no third-party API keys**. You only need an Apify API token to run them, and you pay per result row (pay-per-event).
+All five Actors read **public** data sources (public ATS job boards, Apple's public App Store APIs, public website files, official government procurement APIs, and public Shopify `/products.json` feeds). They need **no proxies and no third-party API keys**. Live API requests need an Apify token. Each Actor charges for billable results and for each start, even when no results are returned.
 
 > Deep dive on DEV.to: [5 zero-proxy public data pipelines for AI agents & B2B intelligence (ATS, ASO, tech stack, tenders)](https://dev.to/spinodehong/5-zero-proxy-public-data-pipelines-for-ai-agents-b2b-intelligence-ats-aso-tech-stack-tenders-3hg2)
 
-**Did a Workday posting close?** [Try the offline exercise (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-posting-21.zip). Unzip it and open `Workday-posting-21.html`. Two checks each returned 25 rows, but one listed a posting twice. Decide whether to send a closure alert. The jobs are fictional. No account or live run is needed.
+**Did a Workday posting close?** Two fictional checks each returned 25 rows. One repeated a job path and missed posting 21. [Check your answer here](#did-the-job-really-close) without an account or download, or [try the offline exercise (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-posting-21.zip). Unzip it and open `Workday-posting-21.html`.
+
+For a free preview, open [Input → JSON example](https://apify.com/spinodehong/company-hiring-signals-ats/input-schema). The [live starter request](#curl) returns up to one open job each from Greenhouse and Lever with tracking off. Two billable rows cost $0.008 plus a start fee.
 
 ## How to track hiring trends by company
 
