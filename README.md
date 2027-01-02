@@ -105,7 +105,7 @@ The first description mentions Python backend work. The second role is too senio
 
 | Actor | What it returns | Main input fields | Billing event | Price |
 | --- | --- | --- | --- | --- |
-| [Company Hiring Signals (ATS)](https://apify.com/spinodehong/company-hiring-signals-ats) | Live job postings from Greenhouse, Lever, Ashby, Workday and other ATS boards, with `changeType` (baseline / new / changed / unchanged / closed), salaries, skills, departments, plus per-company hiring summaries | `companies` (required), `titleKeywords`, `departmentGroups`, `remoteOnly`, `postedWithinDays`, `maxJobsPerCompany`, `trackChanges` | `job-result` | $4.00 / 1,000 jobs |
+| [Company Hiring Signals (ATS)](https://apify.com/spinodehong/company-hiring-signals-ats) | Live job postings from Greenhouse, Lever, Ashby, Workday and other ATS boards, with `changeType` (snapshot / baseline / new / changed / unchanged / closed), salaries, skills, departments, plus per-company hiring summaries | `companies` (required), `titleKeywords`, `departmentGroups`, `remoteOnly`, `postedWithinDays`, `maxJobsPerCompany`, `trackChanges` | `job-result` | $4.00 / 1,000 jobs |
 | [App Store ASO Intelligence](https://apify.com/spinodehong/app-store-aso-intelligence) | Keyword search rankings, tracked-app ranks with rank changes since the last run, top charts, and app metadata (ratings, versions, price) per country | `keywords`, `apps`, `countries`, `maxResultsPerKeyword`, `charts`, `chartGenre`, `chartLimit`, `trackChanges` | `app-intel` | $3.00 / 1,000 rows |
 | [Website Tech Stack Detector](https://apify.com/spinodehong/website-tech-stack-detector) | Detected technologies (CDN/hosting, JS frameworks, CMS, analytics, payments, CRM, pixels, auth, monitoring), `llms.txt` / AI-bot rules, `security.txt`, sitemaps, AI-readiness score, and stack changes between runs | `domains`, `checkAuxiliaryFiles`, `maxConcurrency`, `requestTimeoutMs`, `trackChanges` | `domain-profile` | $5.00 / 1,000 domains |
 | [Public Tenders & Procurement Intel](https://apify.com/spinodehong/public-tenders-procurement-intel) | Live public tenders and federal grant notices from UK Contracts Finder, EU TED and US Grants.gov, with buyer, country, deadline, estimated value, category codes, and new-notice flags | `sources`, `keywords`, `countries`, `cpvPrefixes`, `daysBack`, `minValue`, `maxResultsPerSource`, `onlyNew` | `tender-result` | $5.00 / 1,000 tenders |
@@ -146,6 +146,8 @@ Content-Type: application/json
 ### cURL
 
 This live request returns at most one open job per board. Two billable rows cost $0.008 plus the start charge. It leaves saved snapshots untouched. To test closure alerts without a live run, [try the offline Workday demo](#did-the-job-really-close).
+
+**What should I see?** With tracking off, each job has `changeType: "snapshot"` and `firstSeenAt: null`, even on repeat runs. If you get just one row, check `RUN_SUMMARY` in the run’s key-value store before paying for another run. For the other board, `status: "ok"` with `openJobs: 0` means it reported no openings. A failed check leaves the count unknown.
 
 ```bash
 curl -sS -X POST \
