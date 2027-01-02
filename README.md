@@ -8,6 +8,15 @@ All five Actors read **public** data sources (public ATS job boards, Apple's pub
 
 **Did a Workday posting close?** Two fictional checks each returned 25 rows. One repeated a job path and missed posting 21. [Check your answer here](#did-the-job-really-close) without an account or download, or [try the offline exercise (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-posting-21.zip). Unzip it and open `Workday-posting-21.html`.
 
+<details>
+<summary>Workday still shows 25 jobs. Did one close?</summary>
+
+Two complete checks share 24 references. Reference 21 disappeared and 991 appeared. Report both observations. Ask whether the employer edited one advert or closed one vacancy and opened another. A changed reference can trigger both alerts in the live tracker.
+
+[Try four fictional cases offline (.zip)](https://github.com/spinodehong-web/apify-b2b-intelligence-starter/raw/refs/heads/main/examples/Workday-reference-demo.zip). Unzip it and open `Workday-reference-demo.html`. No account or live run is needed.
+
+</details>
+
 For a free preview, open [Input → JSON example](https://apify.com/spinodehong/company-hiring-signals-ats/input-schema). The [live starter request](#curl) returns up to one open job each from Greenhouse and Lever with tracking off. Two billable rows cost $0.008 plus a start fee.
 
 ## How to track hiring trends by company
